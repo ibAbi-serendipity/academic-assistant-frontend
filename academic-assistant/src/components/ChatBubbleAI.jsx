@@ -1,3 +1,5 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import CitationPanel from "./CitationPanel";
 
 export default function ChatBubbleAI({
@@ -36,7 +38,7 @@ export default function ChatBubbleAI({
 
         </div>
 
-        <div className="prose prose-slate max-w-none">
+        <div className="max-w-none">
           {pending && !text ? (
             <div className="flex items-center gap-2 text-slate-500">
               <span className="h-2.5 w-2.5 rounded-full bg-slate-400 animate-pulse" />
@@ -44,9 +46,11 @@ export default function ChatBubbleAI({
               <span className="h-2.5 w-2.5 rounded-full bg-slate-400 animate-pulse delay-150" />
             </div>
           ) : (
-            <p className="text-[16px] leading-8 text-slate-700 whitespace-pre-wrap">
-              {renderText(text)}
-            </p>
+            <div className="md-content text-[16px] leading-8 text-slate-700">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {renderText(text)}
+              </ReactMarkdown>
+            </div>
           )}
 
         </div>
